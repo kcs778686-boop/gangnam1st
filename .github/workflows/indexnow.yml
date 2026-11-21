@@ -1,0 +1,58 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '9 20 * * *'
+
+permissions:
+  contents: write
+concurrency:
+  group: production-indexnow
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow time for production deployment
+        if: github.event_name == 'push'
+        run: sleep 90
+      - name: Read the last successful snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=refs/heads/indexnow-state
+          if git ls-remote --exit-code origin "$branch" > /dev/null; then
+            git fetch --no-tags --depth=1 origin "$branch"
+            git rev-parse FETCH_HEAD > .indexnow-parent
+            git show FETCH_HEAD:pages.json > .indexnow-state.json
+          else
+            result=$?
+            [[ "$result" == 2 ]] || exit "$result"
+            if [[ -f .github/indexnow/baseline.json ]]; then
+              cp .github/indexnow/baseline.json .indexnow-state.json
+            fi
+          fi
+      - name: Compare published pages and submit changed URLs
+        run: python3 .github/indexnow/notify.py
+      - name: Save accepted state on its own branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          blob=$(git hash-object -w .indexnow-state.json)
+          if [[ -f .indexnow-parent ]]; then
+            parent=$(cat .indexnow-parent)
+            if [[ "$blob" == "$(git rev-parse "$parent:pages.json")" ]]; then exit 0; fi
+            parents=(-p "$parent")
+          else
+            parents=()
+          fi
+          tree=$(printf '100644 blob %s\tpages.json\n' "$blob" | git mktree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m 'Record published page fingerprints')
+          git push origin "$commit:refs/heads/indexnow-state"
