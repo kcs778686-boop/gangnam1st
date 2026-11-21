@@ -1,5 +1,6 @@
 const productionOrigin = "https://gangnam1st.com";
 const homePath = "/full1";
+const indexNowFile = "67f6402ca6c803ef4718f9a8eebf894a.txt";
 const publicRoot = new URL("./public/", import.meta.url);
 const routes: Record<string, string> = JSON.parse(await Deno.readTextFile(new URL("routes.json", publicRoot)));
 const homeAliases = new Set(["/", "/full1/", "/fullsalong", "/fullsalong/", "/index.html"]);
@@ -22,7 +23,7 @@ async function loadFile(file: string) {
   const ext = file.split(".").pop() ?? "";
   files.set(file, { bytes, type: mimeTypes[ext] ?? "application/octet-stream", etag: `"${hash}"` });
 }
-for (const file of [...Object.values(routes), "404.html", "sitemap.xml", "robots.txt"]) await loadFile(file);
+for (const file of [...Object.values(routes), "404.html", "sitemap.xml", "robots.txt", indexNowFile]) await loadFile(file);
 for await (const entry of Deno.readDir(new URL("assets/", publicRoot))) {
   if (entry.isFile && /^[a-zA-Z0-9._-]+$/.test(entry.name)) await loadFile("assets/" + entry.name);
 }
@@ -45,7 +46,7 @@ export function handle(request: Request): Response {
     return new Response(request.method === "HEAD" ? null : "User-agent: *\nDisallow: /\n", { headers: { ...securityHeaders, "content-type": mimeTypes.txt, "cache-control": "no-cache", "x-robots-tag": "noindex, nofollow" } });
   }
   let file = routes[url.pathname];
-  if (url.pathname === "/sitemap.xml" || url.pathname === "/robots.txt") file = url.pathname.slice(1);
+  if (url.pathname === "/sitemap.xml" || url.pathname === "/robots.txt" || url.pathname === `/${indexNowFile}`) file = url.pathname.slice(1);
   if (/^\/assets\/[a-zA-Z0-9._-]+$/.test(url.pathname)) file = url.pathname.slice(1);
   let entry = file ? files.get(file) : undefined;
   const status = entry ? 200 : 404;
