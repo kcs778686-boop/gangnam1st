@@ -28,6 +28,21 @@ for path,filename in routes.items():
             if url.path.startswith('/assets/'):
                 if not (root/url.path.lstrip('/')).is_file(): errors.append(f'{path}: missing asset {ref}')
             elif url.path and url.path not in routes: errors.append(f'{path}: missing page {ref}')
+    if path in ('/full1', '/blog'):
+        articles = {url for url in routes if url.startswith('/blog/')}
+        cards = soup.select('a.journal-card')
+        if len(cards) != len(articles) or {card['href'] for card in cards} != articles:
+            errors.append(f'{path}: journal article list is incomplete')
+        if any(not card.select_one('img.journal-thumb[alt]') for card in cards):
+            errors.append(f'{path}: missing journal thumbnail')
+    if path.startswith('/blog/'):
+        hero = soup.select_one('article .wide-photo img')
+        graph = json.loads(soup.find('script', type='application/ld+json').string)
+        posting = next(item for item in graph if item['@type'] == 'BlogPosting')
+        preview = soup.select_one('meta[property="og:image"]')
+        if not hero or not preview or preview['content'] != posting.get('image'):
+            errors.append(f'{path}: missing article photo or preview metadata')
+    if soup.find('figcaption'): errors.append(f'{path}: unexpected photo caption')
     for image in soup.find_all('img'):
         photos.append(image['src'])
         if not image.get('alt'): errors.append(f'{path}: missing alt')
@@ -35,6 +50,6 @@ for path,filename in routes.items():
         if link['href']!='tel:01067402737': errors.append(f'{path}: changed phone')
 if len(set(titles))!=len(routes): errors.append('Duplicate titles')
 if len(set(descriptions))!=len(routes): errors.append('Duplicate descriptions')
-if len(photos)!=7 or len(set(photos))!=7: errors.append(f'Expected 7 unique photo placements: {Counter(photos)}')
+if len(photos)!=len(set(photos)): errors.append(f'Expected unique photo placements: {Counter(photos)}')
 if errors: raise SystemExit('\n'.join(errors))
-print(f'PASS: {len(routes)} pages, all internal links/assets/anchors, unique titles/descriptions, 7 non-repeated photos, valid JSON-LD, preserved phone.')
+print(f'PASS: {len(routes)} pages, all internal links/assets/anchors, unique titles/descriptions, {len(photos)} non-repeated photos, valid JSON-LD, preserved phone.')
