@@ -18,25 +18,25 @@ The server preserves root and `/fullsalong` redirects to `/full1`, serves real 4
 
 ## Photography sources
 
-Additional editorial photographs are distributed by PxHere under CC0. Each linked source page records its license.
+Sources for the journal and feature photography. The Pexels video links identify the source of the individual stills.
 
-| Asset | Original |
-| --- | --- |
-| amber-entry-hall | https://pxhere.com/en/photo/1605924 |
-| evening-traffic-lights | https://pxhere.com/en/photo/920 |
-| dinner-gathering-table | https://pxhere.com/en/photo/99896 |
-| pickup-rear-seat | https://pxhere.com/en/photo/475524 |
-| amber-chandelier | https://pxhere.com/en/photo/709206 |
-| evening-drinks-table | https://pxhere.com/en/photo/3412 |
-| lamplit-lounge-chair | https://pxhere.com/en/photo/856389 |
-| city-meeting-lights | https://pxhere.com/en/photo/152 |
-| lamp-lit-dining-table | https://pxhere.com/en/photo/937347 |
-| curbside-taxi | https://pxhere.com/en/photo/95268 |
-| group-music-microphones | https://pxhere.com/en/photo/1293398 |
-| bar-glass-pour | https://pxhere.com/en/photo/64516 |
-| velvet-lounge-seat | https://pxhere.com/en/photo/1084688 |
-| pickup-passenger-cabin | https://pxhere.com/en/photo/1266502 |
-| room-stage-microphone | https://pxhere.com/en/photo/813230 |
-| whiskey-tumbler-table | https://pxhere.com/en/photo/974038 |
-| warm-entry-corridor | https://pxhere.com/en/photo/1341743 |
-| gangnam-city-panorama | https://pxhere.com/en/photo/768120 |
+| Asset | License | Original |
+| --- | --- | --- |
+| amber-bar-counter | Pexels License | https://www.pexels.com/photo/stylish-interior-of-bar-in-restaurant-5490965/ |
+| illuminated-bar-shelves | Pexels License | https://www.pexels.com/photo/wine-bottles-on-bar-interior-11828428/ |
+| backlit-bottle-arch | Pexels License | https://www.pexels.com/photo/elegant-bar-with-warm-ambient-lighting-31316055/ |
+| gangnam-daero-neon-alley | Unsplash License | https://unsplash.com/photos/a-narrow-alley-way-with-neon-signs-hanging-from-the-ceiling-aBC9QnsAjoA |
+| gangnam-station-blue-hour | Unsplash License | https://unsplash.com/photos/aerial-view-of-high-rise-buildings-UtEwFVeUMBs |
+| two-whisky-tumblers | CC0 | https://pxhere.com/en/photo/941474 |
+| whisky-on-ice | CC0 | https://pxhere.com/en/photo/1266892 |
+| gangnam-rainy-crossing | Pexels License | https://www.pexels.com/video/gangnam-in-the-rain-16046525/ |
+| gangnam-rain-window | CC0 | https://pxhere.com/en/photo/756461 |
+| gangnam-evening-bus-stop | Unsplash License | https://unsplash.com/photos/people-walking-on-sidewalk-during-nighttime-Hl8JR2Y7dbI |
+| violet-lounge-bar | Pexels License | https://www.pexels.com/photo/stylish-bar-interior-with-illuminated-shelves-29005334/ |
+| leather-bar-stools | Pexels License | https://www.pexels.com/photo/modern-bar-interior-with-leather-stools-30349788/ |
+| corner-lounge-bar | Pexels License | https://www.pexels.com/photo/interior-design-of-bar-4818319/ |
+| cut-glass-whisky-decanter | CC0 | https://pxhere.com/en/photo/1593175 |
+| bar-bottles-and-pendants | Pexels License | https://www.pexels.com/photo/illuminated-shelves-with-bottles-of-alcohol-above-the-bar-19335838/ |
+| gangnam-night-traffic | Pexels License | https://www.pexels.com/video/gangnam-on-a-rainy-night-16046512/ |
+| bar-glass-pour | CC0 | https://pxhere.com/en/photo/64516 |
+| whiskey-tumbler-table | CC0 | https://pxhere.com/en/photo/974038 |
