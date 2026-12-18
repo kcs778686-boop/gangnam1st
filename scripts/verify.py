@@ -30,8 +30,8 @@ for path,filename in routes.items():
             elif url.path and url.path not in routes: errors.append(f'{path}: missing page {ref}')
     if path in ('/full1', '/blog'):
         articles = {url for url in routes if url.startswith('/blog/')}
-        cards = soup.select('a.journal-card')
-        if len(cards) != len(articles) or {card['href'] for card in cards} != articles:
+        cards = soup.select('.journal-card')
+        if len(cards) != len(articles) or {(card.get('href') or card.select_one('h3 a')['href']) for card in cards} != articles:
             errors.append(f'{path}: journal article list is incomplete')
         if any(not card.select_one('img.journal-thumb[alt]') for card in cards):
             errors.append(f'{path}: missing journal thumbnail')

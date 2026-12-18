@@ -1,0 +1,43 @@
+name: Publish to AWS
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'scripts/**'
+      - 'build.py'
+      - '.github/workflows/aws.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aws-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and validate
+        run: |
+          python3 scripts/build.py
+          python3 -m pip install --disable-pip-version-check beautifulsoup4==4.13.4
+          python3 scripts/verify.py
+      - name: Connect to the site role
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::735111455222:role/gangnam1st-aws-github-main
+          role-session-name: site-${{ github.run_id }}
+          aws-region: ap-northeast-2
+          retry-max-attempts: 3
+      - name: Sync changed files and verify HTTPS
+        env:
+          AUDIT_ONLY: ${{ github.event.before == 'b2a7c5d70916004f72e84d2b06f8216f8bc0b4f3' }}
+        run: python3 -u scripts/publish_aws.py

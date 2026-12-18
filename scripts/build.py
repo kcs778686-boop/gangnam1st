@@ -62,6 +62,9 @@ def cards(posts, thumbnail=None):
             maximum = '412px' if thumbnail == 'home_thumb' else '605px'
             sizes = f'(max-width:680px) calc(100vw - 40px), (max-width:1376px) {columns}, {maximum}'
             media = f'<img class="journal-thumb" src="/assets/{name}-840.webp" srcset="/assets/{name}-480.webp 480w, /assets/{name}-840.webp 840w" sizes="{sizes}" width="840" height="472" loading="lazy" decoding="async" alt="{esc(alt)}">'
+        if thumbnail == 'home_thumb' and post['slug'] == 'price-check':
+            items.append(f'''<article class="journal-card" data-category="이용 가이드" style="min-width:0;max-height:none;height:auto"><a href="/blog/price-check" style="display:contents">{media}</a><div class="journal-copy"><span class="category">이용 가이드</span><h3><a href="/blog/price-check" style="color:inherit;text-decoration:none">{esc(post['title'])}</a></h3><p style="display:block;max-height:none;height:auto;overflow:visible;white-space:normal;line-height:1.65">{esc(post['intro'])} 가격표를 읽은 뒤 <a href="https://gangnam-ten5.com/" style="color:inherit;text-decoration:underline;text-underline-offset:.22em;font-weight:600">강남 쩜오</a>와 비교할 때는 인원당 금액과 전체 금액을 구분하세요.</p><a href="/blog/price-check" style="color:inherit;text-decoration:none"><span class="read-more">{post['minutes']} MIN READ <span aria-hidden="true">↗</span></span></a></div></article>''')
+            continue
         items.append(f'''<a class="journal-card" href="/blog/{post['slug']}" data-category="{esc(post['category'])}">{media}<div class="journal-copy"><span class="category">{esc(post['category'])}</span><h3>{esc(post['title'])}</h3><p>{esc(post['intro'])}</p><span class="read-more">{post['minutes']} MIN READ <span aria-hidden="true">↗</span></span></div></a>''')
     return ''.join(items)
 
@@ -126,7 +129,12 @@ write_page('/blog','강남풀싸롱 이용 가이드 | 야구장·매직미러�
 for post in POSTS:
     path='/blog/'+post['slug']
     photo_html=f'<figure class="wide-photo">{photo(post["image"],post["alt"],eager=True)}</figure>'
-    sections=''.join(f'<h2 id="section-{i}">{esc(title)}</h2>'+''.join(f'<p>{esc(p)}</p>' for p in paragraphs) for i,(title,paragraphs) in enumerate(post['sections']))
+    def paragraphs_html(i, paragraphs):
+        items = [f'<p>{esc(p)}</p>' for p in paragraphs]
+        if post['slug'] == 'price-check' and i == 1:
+            items.insert(1, '<p>같은 날 두 명이 갈 곳을 찾고 있다면 <a href="https://gangnam-ten5.com/" style="color:inherit;text-decoration:underline;text-underline-offset:.22em;font-weight:600">강남쩜오</a>의 이용 방식도 살펴보세요. 퍼스트 가격표의 시간대 구분을 그대로 적용하지 말고, 각 장소에 같은 입장 시각과 종료 시각을 알려 주세요. 그래야 기본 요금과 연장 비용을 합친 금액을 비교할 수 있습니다.</p>')
+        return ''.join(items)
+    sections=''.join(f'<h2 id="section-{i}">{esc(title)}</h2>'+paragraphs_html(i, paragraphs) for i,(title,paragraphs) in enumerate(post['sections']))
     link_html=''.join(button(url,label,True) for url,label in post['links'])
     related=[p for p in POSTS if p is not post][:3]
     article_meta=f'<div class="article-meta">{post["category"]} &nbsp; / &nbsp; 2026.11.18 &nbsp; / &nbsp; {post["minutes"]} MIN READ</div>'
